@@ -3,7 +3,7 @@ This wiki is a place for libraries documentation and discussion.
 ## Documentation
 
 ## Discussion
- * [Modules](Modules)
- * [File system](file-system)
+ * [Modules](wiki/Modules)
+ * [File system](wiki/file-system)
 
 ## Plans
