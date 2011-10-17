@@ -48,3 +48,18 @@ Module system must:
 *Result:*
 
     [mod1-ns1-a mod1-ns1-b mod1-ns1-c d]
+
+**namespace-synonym**
+
+    (namespace-synonym (name alias
+                        name1 alias1)
+      Code)
+
+  `name` is a symbol, which represents namespace original name, and `alias` is a symbol, representing namespace alias.
+
+**from-namespace**
+
+    (from-namespace name symbols
+      Code)
+
+  `name` is a symbol, which represents namespace name or alias (defined in upper `namespace-synonym`), and `symbols` is a list of symbols, which will be prepended by original namespace name.
