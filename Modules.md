@@ -52,7 +52,7 @@ Module system must:
 **namespace-synonym**
 
     (namespace-synonym (name alias
-                        name1 alias1)
+                        name1 alias1 ... )
       Code)
 
   `name` is a symbol, which represents namespace original name, and `alias` is a symbol, representing namespace alias.
