@@ -1,4 +1,4 @@
-Shen-libs wiki is place for libraries documentation and discussion.
+This wiki is a place for libraries documentation and discussion.
 
 ## Documentation
 
