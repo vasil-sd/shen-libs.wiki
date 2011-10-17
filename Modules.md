@@ -1,7 +1,8 @@
 Description of module system.
 
 ## Requirements
-### Module system must:
+Module system must:
+
 1. Load libraries
 2. Resolve dependencies
 3. Load platform optimized library code
