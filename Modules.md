@@ -42,10 +42,6 @@ Module system must:
 *Example:*
 
 
-    (namespace-synonym (name alias
-                        name1 alias1 ... )
-      Code)
-
     (module mod1 []
       (namespace ns1 [d]
         [a b c d]))
