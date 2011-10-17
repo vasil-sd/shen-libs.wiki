@@ -36,10 +36,15 @@ Module system must:
     (namespace prefix exceptions
       Code)
  
-  `prefix` is a symbol, representing namespace within the scope of the form. `prefix` is attached to symbols within the scope of the form after module name prefix.
+  `prefix` is a symbol, representing namespace within the scope of the form. `prefix-` is attached to symbols within the scope of the form after module name prefix.
   `exceptions` is a list of symbols, which are not prefixed neither by module name prefix nor namespace prefix.
 
 *Example:*
+
+
+    (namespace-synonym (name alias
+                        name1 alias1 ... )
+      Code)
 
     (module mod1 []
       (namespace ns1 [d]
