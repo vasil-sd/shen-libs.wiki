@@ -10,9 +10,9 @@ Module system must:
 5. Is implemented as an external to Shen library
 6. Implements namespaces
 
-## Usage
+## Modules syntax for user
 
-**module**
+###Form: _module_
 
     (module name dependencies
        Code)
@@ -33,7 +33,7 @@ Module system must:
 
     [mod1-a mod1-b mod1-c]
 
-**subnamespace**
+###Form:  _subnamespace_
 
     (subnamespace prefix exceptions
       Code)
@@ -51,7 +51,7 @@ Module system must:
 
     [mod1-ns1-a mod1-ns1-b mod1-ns1-c d]
 
-**namespace-synonyms**
+###Form: _namespace-synonyms_
 
     (namespace-synonyms (name alias
                          name1 alias1 ... )
@@ -71,7 +71,7 @@ Module system must:
 
     [a b mod1-ns1-c mod1-ns1-d name1-e name2-f]
 
-**from-namespace**
+###Form: _from-namespace_
 
     (from-namespace name symbols
       Code)
@@ -90,7 +90,7 @@ Module system must:
     [a b mod1-ns1-c mod1-ns1-d name1-e name1-f]
 
 
-**not-in-namespace**
+###Form: _not-in-namespace_
 
     (not-in-namespace
       Code)
@@ -109,3 +109,24 @@ Module system must:
 
     [a b mod1-ns1-c mod1-ns1-d name1-e name1-f e]
     [a b c d e f]
+
+
+## Using modules
+
+###Loading module
+
+    (use-modules name1 name2 ...)
+
+  `use-modules` loads corresponding modules with all its dependencies in right order.
+
+###Installing module
+
+    (install-modules "directory-path")
+
+  `install-modules` is backend-dependent function which scans directory and installs all modules from given directory including platform-dependent modules.
+
+###Platform-dependent modules
+
+  Module may optionally contain platform-dependent files. Platform-dependent files are used instead of common module code on corresponding platforms. It allows to have platform-optimized version of module functions.
+
+  
