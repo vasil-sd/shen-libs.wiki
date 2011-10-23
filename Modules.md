@@ -21,7 +21,7 @@ Module system must:
 
     (module name dependencies
        Code)
-  
+
   `name` is a symbol representing the module's name.
   `dependencies` is a list of modules names, enclosed in square brackets as an
 ordinary Shen list, representing module dependencies.
@@ -47,11 +47,11 @@ where `name` is a module name.
 
     (subnamespace prefix exceptions
       Code)
- 
-	`prefix` is a symbol, representing namespace within the scope of the form.
+
+  `prefix` is a symbol, representing namespace within the scope of the form.
 `prefix` is attached to symbols within the scope of the form after module name
-prefix. 
-	`exceptions` is a list of symbols, which are not prefixed neither by module
+prefix.
+  `exceptions` is a list of symbols, which are not prefixed neither by module
 name prefix nor subnamespace prefix.
 
 *Example:*
@@ -70,7 +70,7 @@ name prefix nor subnamespace prefix.
                          name1 alias1 ... )
       Code)
 
-	`name` is a symbol, which represents namespace original name, and `alias` is
+  `name` is a symbol, which represents namespace original name, and `alias` is
 a symbol, representing namespace alias. In all symbols, beginning with
 `alias-`, `alias-` will be replaced by `name-`.
 
@@ -91,7 +91,7 @@ a symbol, representing namespace alias. In all symbols, beginning with
     (from-namespace name symbols
       Code)
 
-	`name` is a symbol, which represents namespace name or alias (defined in
+  `name` is a symbol, which represents namespace name or alias (defined in
 upper `namespace-synonym`), and `symbols` is a list of symbols, which will be
 prepended by original namespace name.
 
@@ -99,7 +99,7 @@ prepended by original namespace name.
 
     (module mod1 []
       (subnamespace ns1 [a b]
-        (from-namespace name1 [e f]                             
+        (from-namespace name1 [e f]
           [a b c d e f])))
 
 *Result:*
@@ -112,7 +112,7 @@ prepended by original namespace name.
     (not-in-namespace
       Code)
 
-	`not-in-namespace` discards all symbols prefixing rules (introduced by upper
+  `not-in-namespace` discards all symbols prefixing rules (introduced by upper
 module, subnamespace etc, forms) within its scope.
 
 *Example:*
@@ -132,43 +132,43 @@ module, subnamespace etc, forms) within its scope.
 
 ### Setting current module in REPL
 
-		(current-module name [deps])
+    (current-module name [deps])
 
-	Sets current module for interactive development through REPL. If `deps` list
+  Sets current module for interactive development through REPL. If `deps` list
 is empty and module `name` is already defined then use its dependencies. If
-`deps` list is not empty and module `name` is already defined then 
-	-- raise an error
+`deps` list is not empty and module `name` is already defined then
+  -- raise an error
 
-		OR
+    OR
 
-	-- redefine dependencies.
+  -- redefine dependencies.
 If `name` is `null` then unsets current module.
 
-	Then current module is defined all expressions entered in repl are 
+  Then current module is defined all expressions entered in repl are
 
 ### Loading module
 
     (use-module name1)
 
-	`use-module` loads given module with all its dependencies.
+  `use-module` loads given module with all its dependencies.
 
 ### Installing module
 
-		(install-module "directory-path")
+    (install-module "directory-path")
 
-	`install-module` is backend-dependent function which scans directory and
+  `install-module` is backend-dependent function which scans directory and
 installs a module from given directory including platform-dependent parts.
 
 ### Dumping system
 
-		(dump-system root lang)
+    (dump-system root lang)
 
-	Dumps `root` module and its dependencies to language `lang` if 
+  Dumps `root` module and its dependencies to language `lang` if
 possible in current implementation either raise an error.
 
 ### Platform-dependent modules
 
-	Module may optionally contain platform-dependent files. Platform-dependent
+  Module may optionally contain platform-dependent files. Platform-dependent
 files are used instead of common module code on corresponding platforms. It
 allows to have platform-optimized version of module functions.
 
