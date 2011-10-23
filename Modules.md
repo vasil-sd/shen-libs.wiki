@@ -6,7 +6,6 @@ Modules provide a way to encapsulate programs and manage namespaces. A
 separate entity. Module is represented by its name which is a *symbol*.
 
 ## Requirements
-
 Module system must:
 
 1. Load libraries.
@@ -16,9 +15,9 @@ Module system must:
 5. Is implemented as external to Shen library.
 6. Implements namespaces.
 
-## Usage
+## Defining module
 
-### module
+### Form: _module_
 
     (module name dependencies
        Code)
@@ -33,6 +32,8 @@ where `name` is a module name.
 * System functions (`define`, `+`, `reverse`, ...) are left untouched.
 * Symbols with prefixes `x-` where `x` is listed as a dependency are left untouched.
 
+  `module` form is top-level form.
+
 *Example:*
 
     (module mod-one [mod-zero]
@@ -42,24 +43,132 @@ where `name` is a module name.
 
     [mod-one-a mod-one-b mod-one-c mod-zero-a mod-one-mod-two-b]
 
-***
+### Form:  _subnamespace_
 
-### namespace
-
-    (namespace prefix exceptions
+    (subnamespace prefix exceptions
       Code)
  
-  `prefix` is a symbol, representing namespace within the scope of the form.
-  `prefix` is attached to symbols within the scope of the form after module
-  name prefix. `exceptions` is a list of symbols, which are not prefixed
-  neither by module name prefix nor namespace prefix.
+	`prefix` is a symbol, representing namespace within the scope of the form.
+`prefix` is attached to symbols within the scope of the form after module name
+prefix. 
+	`exceptions` is a list of symbols, which are not prefixed neither by module
+name prefix nor subnamespace prefix.
 
 *Example:*
 
     (module mod1 []
-      (namespace ns1 [d]
+      (subnamespace ns1 [d]
         [a b c d]))
 
 *Result:*
 
     [mod1-ns1-a mod1-ns1-b mod1-ns1-c d]
+
+### Form: _namespace-synonyms_
+
+    (namespace-synonyms (name alias
+                         name1 alias1 ... )
+      Code)
+
+	`name` is a symbol, which represents namespace original name, and `alias` is
+a symbol, representing namespace alias. In all symbols, beginning with
+`alias-`, `alias-` will be replaced by `name-`.
+
+*Example:*
+
+    (module mod1 []
+      (subnamespace ns1 [a b]
+        (namespace-synonyms (name1 n1
+                             name2 n2)
+          [a b c d n1-e n2-f])))
+
+*Result:*
+
+    [a b mod1-ns1-c mod1-ns1-d name1-e name2-f]
+
+### Form: _from-namespace_
+
+    (from-namespace name symbols
+      Code)
+
+	`name` is a symbol, which represents namespace name or alias (defined in
+upper `namespace-synonym`), and `symbols` is a list of symbols, which will be
+prepended by original namespace name.
+
+*Example:*
+
+    (module mod1 []
+      (subnamespace ns1 [a b]
+        (from-namespace name1 [e f]                             
+          [a b c d e f])))
+
+*Result:*
+
+    [a b mod1-ns1-c mod1-ns1-d name1-e name1-f]
+
+
+### Form: _not-in-namespace_
+
+    (not-in-namespace
+      Code)
+
+	`not-in-namespace` discards all symbols prefixing rules (introduced by upper
+module, subnamespace etc, forms) within its scope.
+
+*Example:*
+
+    (module mod1 []
+      (subnamespace ns1 [a b]
+        (from-namespace name1 [e f]
+          [a b c d e f (not-in-namespace e)]
+          (not-in-namespace [a b c d e f]))))
+
+*Result:*
+
+    [a b mod1-ns1-c mod1-ns1-d name1-e name1-f e]
+    [a b c d e f]
+
+## Using modules
+
+### Setting current module in REPL
+
+		(current-module name [deps])
+
+	Sets current module for interactive development through REPL. If `deps` list
+is empty and module `name` is already defined then use its dependencies. If
+`deps` list is not empty and module `name` is already defined then 
+	-- raise an error
+
+		OR
+
+	-- redefine dependencies.
+If `name` is `null` then unsets current module.
+
+	Then current module is defined all expressions entered in repl are 
+
+### Loading module
+
+    (use-module name1)
+
+	`use-module` loads given module with all its dependencies.
+
+### Installing module
+
+		(install-module "directory-path")
+
+	`install-module` is backend-dependent function which scans directory and
+installs a module from given directory including platform-dependent parts.
+
+### Dumping system
+
+		(dump-system root lang)
+
+	Dumps `root` module and its dependencies to language `lang` if 
+possible in current implementation either raise an error.
+
+### Platform-dependent modules
+
+	Module may optionally contain platform-dependent files. Platform-dependent
+files are used instead of common module code on corresponding platforms. It
+allows to have platform-optimized version of module functions.
+
