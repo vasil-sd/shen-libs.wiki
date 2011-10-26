@@ -161,10 +161,10 @@ installs a module from given directory including platform-dependent parts.
 
 ### Dumping system
 
-    (dump-system root lang)
+    (dump-module-with-deps module lang dir)
 
-  Dumps `root` module and its dependencies to language `lang` if
-possible in current implementation either raise an error.
+  Dumps `module` and its dependencies to language `lang` and save into `dir`
+directory. Raises an error if current implementation does not supports `lang`.
 
 ### Platform-dependent modules
 
