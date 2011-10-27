@@ -30,7 +30,8 @@ ordinary Shen list, representing module dependencies.
 where `name` is a module name.
 
 * System functions (`define`, `+`, `reverse`, ...) are left untouched.
-* Symbols with prefixes `x-` where `x` is listed as a dependency are left untouched.
+* Symbols with prefixes `x-` where `x` is listed as a dependency are left
+  untouched.
 
   `module` form is top-level form.
 
@@ -128,6 +129,33 @@ module, subnamespace etc, forms) within its scope.
     [a b mod1-ns1-c mod1-ns1-d name1-e name1-f e]
     [a b c d e f]
 
+## Module filesystem
+
+  A module `Module` can be simply stored as a single file:
+
+    Module.shen
+
+  If it has multiple files such as language specific files then it is stored
+in a directory, where language specific files are named as a `*language*`:
+
+    Module/
+      Module.shen
+      Scheme.scm
+      Common Lisp.lisp
+
+  Similar case with implementation specific files:
+
+    Module/
+      Module.shen
+      Scheme.scm
+      Scheme/
+        Gambit.scm
+        SCM.scm
+      Common Lisp.lisp
+      Common Lisp/
+        SBCL.lisp
+        ECL.lisp
+
 ## Using modules
 
 ### Setting current module in REPL
@@ -136,12 +164,9 @@ module, subnamespace etc, forms) within its scope.
 
   Sets current module for interactive development through REPL. If `deps` list
 is empty and module `name` is already defined then use its dependencies. If
-`deps` list is not empty and module `name` is already defined then
-  -- raise an error
+`deps` list is not empty and module `name` is already defined then redefine
+dependencies.
 
-    OR
-
-  -- redefine dependencies.
 If `name` is `null` then unsets current module.
 
   Then current module is defined all expressions entered in repl are
