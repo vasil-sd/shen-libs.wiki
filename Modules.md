@@ -1,11 +1,11 @@
-Description of module system.
-
 ## Definitions
+
 Modules provide a way to encapsulate programs and manage namespaces. A
 *module* is a logical unit containing a set of procedures, variables, etc as a
 separate entity. Module is represented by its name which is a *symbol*.
 
 ## Requirements
+
 Module system must:
 
 1. Load libraries.
@@ -17,27 +17,66 @@ Module system must:
 
 ## Defining module
 
-### Form: _module_
+A module consists of *manifest* file and source files. A *manifest* file is an
+ordinary Shen source which contains *single* definition `register-module`.
 
-    (module name dependencies
+### Module's manifest
+
+    (register-module
+      [[name: Module-A]
+       [author: "Mr. R"]
+       [license: "Public domain"]
+       [version: "1.2"]
+       [depends: Module-B Module-C]
+       [load: "module-a-src.shen"
+              "module-a-src2.shen"]
+       [dump: "module-a-src.shen"
+              "module-a-src2.shen"]])
+
+Where required fields are `name`, `depends`, `load`.
+
+*name*: _(symbol)_ a name of a module.
+
+*author*: _(string)_ an author of a module.
+
+*license*: _(string)_ a license of a module.
+
+*version*: _(string)_ a version of a module.
+
+*depends*: _(list of symbols)_ dependencies of a module.
+
+*load*: _(list of strings)_ a list of module sources to load. A files' path
+is relative to a directory with manifest.
+
+*dump*: _(list of strings)_ a list of module sources to dump. If not defined
+then equals to files defined in *load* directive.
+
+*load-fn*: _(symbol)_ a name of function to use for loading a module instead
+of list defined in *load* directive. A function should be defined in this
+manifest file.
+
+*dump-fn*: _(symbol)_ a name of function to use for dumping a module instead
+of list defined in *dump* directive. A function should be defined in this
+manifest file.
+
+### Top-level form: _namespace_
+
+    (namespace Name Exceptions
        Code)
 
-  `name` is a symbol representing the module's name.
-  `dependencies` is a list of modules names, enclosed in square brackets as an
-ordinary Shen list, representing module dependencies.
+  `Name` is a symbol representing the name.
+  `Exceptions` is a list of exclude prefixes. 
 
-  All symbols in a module excluding cases listed below have prefix `name-`,
-where `name` is a module name.
+  All other symbols in `Code` excluding cases listed below have prefix
+`Name-`, where `Name` is a module name.
 
 * System functions (`define`, `+`, `reverse`, ...) are left untouched.
-* Symbols with prefixes `x-` where `x` is listed as a dependency are left
+* Symbols with prefixes `X-` where `X` is contained in `Exceptions` are left
   untouched.
-
-  `module` form is top-level form.
 
 *Example:*
 
-    (module mod-one [mod-zero]
+    (namespace mod-one- [mod-zero-]
        [a b c mod-zero-a mod-two-b])
 
 *Result:*
@@ -131,30 +170,17 @@ module, subnamespace etc, forms) within its scope.
 
 ## Module filesystem
 
-  A module `Module` can be simply stored as a single file:
-
-    Module.shen
-
-  If it has multiple files such as language specific files then it is stored
-in a directory, where language specific files are named as a `*language*`:
+  A module `Module` is stored in a directory `Module`. A directory location is
+not yet defined. A module's manifest is named after module name.
 
     Module/
       Module.shen
-      Scheme.scm
-      Common Lisp.lisp
-
-  Similar case with implementation specific files:
-
-    Module/
-      Module.shen
-      Scheme.scm
-      Scheme/
-        Gambit.scm
-        SCM.scm
-      Common Lisp.lisp
-      Common Lisp/
-        SBCL.lisp
-        ECL.lisp
+      module-impl.shen
+      module-impl-cl.lisp
+      module-impl-sbcl.lisp
+      ...
+      module-impl-scheme.scm
+      module-impl-scheme-gambit.scm
 
 ## Using modules
 
@@ -176,13 +202,6 @@ If `name` is `null` then unsets current module.
     (use-module name1)
 
   `use-module` loads given module with all its dependencies.
-
-### Installing module
-
-    (install-module "directory-path")
-
-  `install-module` is backend-dependent function which scans directory and
-installs a module from given directory including platform-dependent parts.
 
 ### Dumping system
 
