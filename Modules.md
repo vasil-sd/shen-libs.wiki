@@ -23,7 +23,7 @@ ordinary Shen source which contains *single* definition `register-module`.
 ### Module's manifest
 
     (register-module
-      [[name: Module-A]
+     [ [name: Module-A]
        [author: "Mr. R"]
        [license: "Public domain"]
        [version: "1.2"]
@@ -31,7 +31,7 @@ ordinary Shen source which contains *single* definition `register-module`.
        [load: "module-a-src.shen"
               "module-a-src2.shen"]
        [dump: "module-a-src.shen"
-              "module-a-src2.shen"]])
+              "module-a-src2.shen"] ] )
 
 Where required fields are `name`, `depends`, `load`.
 
