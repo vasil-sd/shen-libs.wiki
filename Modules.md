@@ -175,8 +175,9 @@ module, subnamespace etc, forms) within its scope.
 
 ## Module filesystem
 
-  A module `Module` is stored in a directory `Module`. A directory location is
-not yet defined. A module's manifest is named after its module.
+  A module `Module` is stored in a directory `Module`. That directory is
+searched in directories defined in `*modules-paths*` list. A module's manifest
+is named after its module.
 
     Module/
       Module.shen
@@ -209,7 +210,7 @@ interpreted as if they are placed inside `(namespace ...) special form.
 
     (use-module Module)
 
-  _type_: (symbol --> boolean)
+  *type*: (symbol --> boolean)
 
   `use-module` loads given module with all its dependencies. Any module
 already loaded won't be loaded twice. Use `forget-module` to be able to
@@ -219,7 +220,7 @@ reload modules.
 
     (dump-module Module Lang Impl Dir)
 
-  _type_: symbol --> symbol --> symbol --> string --> boolean
+  *type*: symbol --> symbol --> symbol --> string --> boolean
 
   Dumps `module` and its dependencies to implementation `impl` of language
 `lang` and save into `dir` directory. Raises an error if current
@@ -232,9 +233,9 @@ doesn't reload modules. A module can be «forgotten» to be reloaded.
 
     (forget-module Module Forget-manifest?)
 
-  _type_: symbol --> boolean --> boolean
+  *type*: symbol --> boolean --> boolean
 
-  Forgets a module `module` has been loaded. If `forget-manifest?` is true
+  Forgets a module `module` has been loaded. If `forget-manifest?` is `true`
 then forgets module manifest as well.
 
 ### Platform-dependent modules
