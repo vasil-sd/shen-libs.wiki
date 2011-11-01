@@ -27,37 +27,42 @@ ordinary Shen source which contains *single* definition `register-module`.
        [author: "Mr. R"]
        [license: "Public domain"]
        [version: "1.2"]
+       [desc: "Module for performing YYY"]
        [depends: Module-B Module-C]
        [load: "module-a-src.shen"
               "module-a-src2.shen"]
        [dump: "module-a-src.shen"
               "module-a-src2.shen"]])
 
-Where required fields are `name`, `depends`, `load`.
+Where required fields are either `name` and `load` or `name`, `load-fn`,
+`dump` (or `dump-fn`).
 
 *name*: _(symbol)_ a name of a module.
 
-*author*: _(string)_ an author of a module.
+*author*: _(string)_ an author of a module. Not used by module system itself.
 
-*license*: _(string)_ a license of a module.
+*license*: _(string)_ a license of a module. Not used by module system itself.
 
-*version*: _(string)_ a version of a module.
+*version*: _(string)_ a version of a module. Not used by module system itself.
 
-*depends*: _(list of symbols)_ dependencies of a module.
+*desc*: _(string)_ a short description of a module. Not used by module system
+itself.
 
-*load*: _(list of strings)_ a list of module sources to load. A files' path
-is relative to a directory with manifest.
+*depends*: _(list symbol)_ dependencies of a module.
 
-*dump*: _(list of strings)_ a list of module sources to dump. If not defined
-then equals to files defined in *load* directive.
+*load*: _(list string)_ a list of module sources to load. A files' path is
+relative to a directory with manifest.
+
+*dump*: _(list string)_ a list of module sources to dump. If not defined then
+equals to files defined in `load` directive.
 
 *load-fn*: _(symbol)_ a name of function to use for loading a module instead
-of list defined in *load* directive. A function should be defined in this
-manifest file.
+of list defined in `load` directive. A function should be defined in this
+manifest file. If `load-fn` is defined then `load` field is ignored.
 
 *dump-fn*: _(symbol)_ a name of function to use for dumping a module instead
 of list defined in *dump* directive. A function should be defined in this
-manifest file.
+manifest file. If `dump-fn` is defined then `dump` field is ignored.
 
 ### Top-level form: _namespace_
 
@@ -71,8 +76,8 @@ manifest file.
 `Name-`, where `Name` is a module name.
 
 * System functions (`define`, `+`, `reverse`, ...) are left untouched.
-* Symbols with prefixes `X-` where `X` is contained in `Exceptions` are left
-  untouched.
+* Symbols with prefixes `X-` where `X` is an element of `Exceptions` list are
+  left untouched.
 
 *Example:*
 
@@ -171,48 +176,69 @@ module, subnamespace etc, forms) within its scope.
 ## Module filesystem
 
   A module `Module` is stored in a directory `Module`. A directory location is
-not yet defined. A module's manifest is named after module name.
+not yet defined. A module's manifest is named after its module.
 
     Module/
       Module.shen
-      module-impl.shen
-      module-impl-cl.lisp
-      module-impl-sbcl.lisp
+      main.shen
+      cl.lisp
+      cl-sbcl.lisp
       ...
-      module-impl-scheme.scm
-      module-impl-scheme-gambit.scm
+      scheme.scm
+      scheme/
+        gambit.scm
+        chibi.scm
 
 ## Using modules
 
 ### Setting current module in REPL
 
-    (current-module name [deps])
+    (current-namespace name [exception-prefixes])
 
-  Sets current module for interactive development through REPL. If `deps` list
-is empty and module `name` is already defined then use its dependencies. If
-`deps` list is not empty and module `name` is already defined then redefine
-dependencies.
+  Sets current namespace for interactive development through REPL. If
+`exception-prefixes` list is empty and namespace `name` is already defined
+then use exceptions defined earlier. If `exception-prefixes` list is not empty
+and namespace `name` is already defined then redefine exception prefixes list.
 
-If `name` is `null` then unsets current module.
+  If `name` is `null` then current namespace unset.
 
-  Then current module is defined all expressions entered in repl are
+  When current namespace is defined all expressions entered in repl are
+interpreted as if they are placed inside `(namespace ...) special form.
 
 ### Loading module
 
-    (use-module name1)
+    (use-module Module)
 
-  `use-module` loads given module with all its dependencies.
+  _type_: (symbol --> boolean)
+
+  `use-module` loads given module with all its dependencies. Any module
+already loaded won't be loaded twice. Use `forget-module` to be able to
+reload modules.
 
 ### Dumping system
 
-    (dump-module-with-deps module lang dir)
+    (dump-module Module Lang Impl Dir)
 
-  Dumps `module` and its dependencies to language `lang` and save into `dir`
-directory. Raises an error if current implementation does not supports `lang`.
+  _type_: symbol --> symbol --> symbol --> string --> boolean
+
+  Dumps `module` and its dependencies to implementation `impl` of language
+`lang` and save into `dir` directory. Raises an error if current
+implementation does not supports `lang`.
+
+### Forgetting module
+
+Sometimes it is required to reload a new version of module but `use-module`
+doesn't reload modules. A module can be «forgotten» to be reloaded.
+
+    (forget-module Module Forget-manifest?)
+
+  _type_: symbol --> boolean --> boolean
+
+  Forgets a module `module` has been loaded. If `forget-manifest?` is true
+then forgets module manifest as well.
 
 ### Platform-dependent modules
 
   Module may optionally contain platform-dependent files. Platform-dependent
 files are used instead of common module code on corresponding platforms. It
 allows to have platform-optimized version of module functions.
-
