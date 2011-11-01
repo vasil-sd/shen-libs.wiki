@@ -222,9 +222,9 @@ reload modules.
 
   *type*: symbol --> symbol --> symbol --> string --> boolean
 
-  Dumps `module` and its dependencies to implementation `impl` of language
-`lang` and save into `dir` directory. Raises an error if current
-implementation does not supports `lang`.
+  Dumps `Module` and its dependencies to implementation `Impl` of language
+`Lang` and save into `Dir` directory. Raises an error if current
+implementation does not supports either `Impl` or `Lang`.
 
 ### Forgetting module
 
@@ -235,7 +235,7 @@ doesn't reload modules. A module can be «forgotten» to be reloaded.
 
   *type*: symbol --> boolean --> boolean
 
-  Forgets a module `module` has been loaded. If `forget-manifest?` is `true`
+  Forgets a module `Module` has been loaded. If `Forget-manifest?` is `true`
 then forgets module manifest as well.
 
 ### Platform-dependent modules
