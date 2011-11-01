@@ -208,13 +208,13 @@ interpreted as if they are placed inside `(namespace ...) special form.
 
 ### Loading module
 
-    (use-module Module)
+    (uses-module Modules)
 
-  *type*: (symbol --> boolean)
+  *type*: ((list symbol) --> boolean)
 
-  `use-module` loads given module with all its dependencies. Any module
-already loaded won't be loaded twice. Use `forget-module` to be able to
-reload modules.
+  `use-module` loads given modules with all theirs dependencies. Any module
+already loaded won't be loaded twice. Use `forget-module` to be able to reload
+modules.
 
 ### Dumping system
 
