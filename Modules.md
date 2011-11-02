@@ -239,6 +239,15 @@ doesn't reload modules.
 
   Reloads a module `Module`.
 
+### Query modules
+
+    (list-modules all)
+    (list-modules loaded)
+
+  *type*: symbol --> (list symbols)
+
+  Shows a list of known or loaded modules.
+
 ### Platform-dependent modules
 
   Module may optionally contain platform-dependent files. Platform-dependent
