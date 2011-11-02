@@ -60,6 +60,9 @@ equals to files defined in `load` directive.
 of list defined in `load` directive. A function should be defined in this
 manifest file. If `load-fn` is defined then `load` field is ignored.
 
+*unload-fn*: _(symbol)_ a name of function what is called before module is
+reloaded .
+
 *dump-fn*: _(symbol)_ a name of function to use for dumping a module instead
 of list defined in *dump* directive. A function should be defined in this
 manifest file. If `dump-fn` is defined then `dump` field is ignored.
@@ -70,7 +73,7 @@ manifest file. If `dump-fn` is defined then `dump` field is ignored.
        Code)
 
   `Name` is a symbol representing the name.
-  `Exceptions` is a list of exclude prefixes. 
+  `Exceptions` is a list of exclude prefixes.
 
   All other symbols in `Code` excluding cases listed below have prefix
 `Name-`, where `Name` is a module name.
@@ -213,8 +216,7 @@ interpreted as if they are placed inside `(namespace ...) special form.
   *type*: ((list symbol) --> boolean)
 
   `use-module` loads given modules with all theirs dependencies. Any module
-already loaded won't be loaded twice. Use `forget-module` to be able to reload
-modules.
+already loaded won't be loaded twice. Use `reload-module` to reload modules.
 
 ### Dumping system
 
@@ -226,17 +228,16 @@ modules.
 `Lang` and save into `Dir` directory. Raises an error if current
 implementation does not supports either `Impl` or `Lang`.
 
-### Forgetting module
+### Reloading module
 
 Sometimes it is required to reload a new version of module but `use-module`
-doesn't reload modules. A module can be «forgotten» to be reloaded.
+doesn't reload modules.
 
-    (forget-module Module Forget-manifest?)
+    (reload-module Module)
 
-  *type*: symbol --> boolean --> boolean
+  *type*: symbol --> boolean
 
-  Forgets a module `Module` has been loaded. If `Forget-manifest?` is `true`
-then forgets module manifest as well.
+  Reloads a module `Module`.
 
 ### Platform-dependent modules
 
