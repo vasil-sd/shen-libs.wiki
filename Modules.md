@@ -67,6 +67,12 @@ reloaded .
 of list defined in *dump* directive. A function should be defined in this
 manifest file. If `dump-fn` is defined then `dump` field is ignored.
 
+  Functions in `load-fn` and `unload-fn` take a module's path as first
+argument and have the type: (string --> boolean).
+
+  Function in `dump-fn` takes _target language_, _target implementation_,
+_target directory_ as arguments and has the type: (symbol --> symbol --> string --> boolean).
+
 ### Top-level form: _namespace_
 
     (namespace Name Exceptions
@@ -180,11 +186,11 @@ module, subnamespace etc, forms) within its scope.
 
   A module `Module` is stored in a directory `Module`. That directory is
 searched in directories defined in `*modules-paths*` list. A module's manifest
-is named after its module.
+is named `module.shen`.
 
-    Module/
-      Module.shen
-      main.shen
+    Mod-X/
+      module.shen
+      mod-x.shen
       cl.lisp
       cl-sbcl.lisp
       ...
@@ -197,12 +203,12 @@ is named after its module.
 
 ### Setting current module in REPL
 
-    (current-namespace name [exception-prefixes])
+    (current-namespace Ns)
+    (current-namespace Ns Exception-prefixes)
 
-  Sets current namespace for interactive development through REPL. If
-`exception-prefixes` list is empty and namespace `name` is already defined
-then use exceptions defined earlier. If `exception-prefixes` list is not empty
-and namespace `name` is already defined then redefine exception prefixes list.
+  Both forms set current namespace for interactive development through REPL.
+Second form redefines exception prefixes of a namespace `Ns` to
+`Exception-prefixes`.
 
   If `name` is `null` then current namespace unset.
 
@@ -211,11 +217,11 @@ interpreted as if they are placed inside `(namespace ...) special form.
 
 ### Loading module
 
-    (uses-module Modules)
+    (use-modules Modules)
 
   *type*: ((list symbol) --> boolean)
 
-  `use-module` loads given modules with all theirs dependencies. Any module
+  `use-modules` loads given modules with all theirs dependencies. Any module
 already loaded won't be loaded twice. Use `reload-module` to reload modules.
 
 ### Dumping system
