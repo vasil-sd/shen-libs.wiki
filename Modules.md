@@ -15,6 +15,11 @@ Module system must:
 5. Is implemented as external to Shen library.
 6. Implements namespaces.
 
+## Implementation
+
+Implementation of module system is complete and its sources will be available
+after testing.
+
 ## Defining module
 
 A module consists of *manifest* file and source files. A *manifest* file is an
