@@ -1,12 +1,12 @@
 ## Definitions
 
-Modules provide a way to encapsulate programs and manage namespaces. A
-*module* is a logical unit containing a set of procedures, variables, etc as a
-separate entity. Module is represented by its name which is a *symbol*.
+Modules provide a way to encapsulate programs. A *module* is a logical unit
+containing a set of procedures, variables, etc as a separate entity. Module is
+represented by its name which is a *symbol*.
 
 ## Requirements
 
-Module system must:
+Module system does:
 
 1. Load libraries.
 2. Resolve dependencies.
@@ -38,8 +38,7 @@ ordinary Shen source which contains *single* definition `register-module`.
        [dump: "module-a-src.shen"
               "module-a-src2.shen"] ] )
 
-Where required fields are either `name` and `load` or `name`, `load-fn`,
-`dump` (or `dump-fn`).
+Where `name` is required.
 
 *name*: _(symbol)_ a name of a module.
 
@@ -72,10 +71,13 @@ of list defined in *dump* directive. A function should be defined in this
 manifest file. If `dump-fn` is defined then `dump` field is ignored.
 
   Functions in `load-fn` and `unload-fn` take a module's path as first
-argument and have the type: (string --> boolean).
+argument and have the type: string --> boolean.
 
   Function in `dump-fn` takes _target language_, _target implementation_,
-_target directory_ as arguments and has the type: (symbol --> symbol --> string --> boolean).
+_target directory_ as arguments and has the type: symbol --> symbol --> string
+--> boolean. That function is invoked with `*home-directory*` set to directory
+where current module manifest is located, while _target directory_ is relative
+to `*home-directory*` value at the moment of calling `dump-module`.
 
 ## Module filesystem
 
@@ -96,27 +98,13 @@ is named `module.shen`.
 
 ## Using modules
 
-### Setting current module in REPL
-
-    (current-namespace Ns)
-    (current-namespace Ns Exception-prefixes)
-
-  Both forms set current namespace for interactive development through REPL.
-Second form redefines exception prefixes of a namespace `Ns` to
-`Exception-prefixes`.
-
-  If `name` is `null` then current namespace unset.
-
-  When current namespace is defined all expressions entered in repl are
-interpreted as if they are placed inside `(namespace ...) special form.
-
 ### Loading module
 
     (use-modules Modules)
 
-  *type*: ((list symbol) --> boolean)
+  *type*: (list symbol) --> boolean
 
-  `use-modules` loads given modules with all theirs dependencies. Any module
+  `use-modules` loads given modules with all their dependencies. Any module
 already loaded won't be loaded twice. Use `reload-module` to reload modules.
 
 ### Dumping system
@@ -128,6 +116,7 @@ already loaded won't be loaded twice. Use `reload-module` to reload modules.
   Dumps `Module` and its dependencies to implementation `Impl` of language
 `Lang` and save into `Dir` directory. Raises an error if current
 implementation does not supports either `Impl` or `Lang`.
+  Mind that directory is relative to current `*home-directory*`.
 
 ### Reloading module
 
@@ -154,3 +143,6 @@ doesn't reload modules.
   Module may optionally contain platform-dependent files. Platform-dependent
 files are used instead of common module code on corresponding platforms. It
 allows to have platform-optimized version of module functions.
+
+## Sample
+_\* to be written *\_
