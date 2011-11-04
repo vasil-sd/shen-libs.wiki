@@ -98,6 +98,11 @@ is named `module.shen`.
 
 ## Using modules
 
+### Defining modules locations
+
+Modules are searched in a list of paths stored in a global variable
+`*modules-paths*`. Each entry which is not equal to `""` must end with `/`.
+
 ### Loading module
 
     (use-modules Modules)
