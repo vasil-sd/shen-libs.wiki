@@ -16,8 +16,7 @@ Module system does:
 
 ## Implementation
 
-Implementation of module system is complete and its sources will be available
-after testing.
+See modulesys.shen in shen-libs.
 
 ## Defining module
 
