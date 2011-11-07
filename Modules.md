@@ -136,18 +136,15 @@ doesn't reload modules.
 
 ### Query modules
 
-    (list-modules all)
+    (list-modules registered)
     (list-modules loaded)
 
   *type*: symbol --> (list symbols)
 
-  Shows a list of known or loaded modules.
+  Shows a list of registered or loaded modules.
 
 ### Platform-dependent modules
 
   Module may optionally contain platform-dependent files. Platform-dependent
 files are used instead of common module code on corresponding platforms. It
 allows to have platform-optimized version of module functions.
-
-## Sample
-_\* to be written *\_
