@@ -1,6 +1,6 @@
 ## String library
 
-Reference: (SRFI-13)[http://srfi.schemers.org/srfi-13/srfi-13.html]
+Reference: [SRFI-13](http://srfi.schemers.org/srfi-13/srfi-13.html)
 
 make-string
 string-length

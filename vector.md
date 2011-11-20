@@ -1,6 +1,6 @@
 ## Vector library
 
-Reference: (SRFI-43)[http://srfi.schemers.org/srfi-43/srfi-43.html]
+Reference: [SRFI-43](http://srfi.schemers.org/srfi-43/srfi-43.html)
 
 list->vector
 vector->list

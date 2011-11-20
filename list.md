@@ -1,6 +1,6 @@
 ## List library
 
-* Reference: (SRFI-1)[http://srfi.schemers.org/srfi-1/srfi-1.html]
+* Reference: [SRFI-1](http://srfi.schemers.org/srfi-1/srfi-1.html)
 
 iota
 
