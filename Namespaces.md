@@ -9,7 +9,7 @@
   `Exceptions` is a list of exclude prefixes.
 
   All other symbols in `Code` excluding cases listed below have prefix
-`Name-`, where `Name` is a module name.
+`Name-`, where `Name` is a namespace name.
 
 * System functions (`define`, `+`, `reverse`, ...) are left untouched.
 * Symbols with prefixes `X-` where `X` is an element of `Exceptions` list are
@@ -30,14 +30,14 @@
       Code)
 
   `prefix` is a symbol, representing namespace within the scope of the form.
-`prefix` is attached to symbols within the scope of the form after module name
-prefix.
-  `exceptions` is a list of symbols, which are not prefixed neither by module
-name prefix nor subnamespace prefix.
+`prefix` is attached to symbols within the scope of the form after namespace
+name prefix.
+  `exceptions` is a list of symbols, which are not prefixed neither by
+namespace name prefix nor subnamespace prefix.
 
 *Example:*
 
-    (module mod1 []
+    (namespace mod1 []
       (subnamespace ns1 [d]
         [a b c d]))
 
@@ -57,7 +57,7 @@ a symbol, representing namespace alias. In all symbols, beginning with
 
 *Example:*
 
-    (module mod1 []
+    (namespace mod1 []
       (subnamespace ns1 [a b]
         (namespace-synonyms (name1 n1
                              name2 n2)
@@ -78,7 +78,7 @@ prepended by original namespace name.
 
 *Example:*
 
-    (module mod1 []
+    (namespace mod1 []
       (subnamespace ns1 [a b]
         (from-namespace name1 [e f]
           [a b c d e f])))
@@ -94,11 +94,11 @@ prepended by original namespace name.
       Code)
 
   `not-in-namespace` discards all symbols prefixing rules (introduced by upper
-module, subnamespace etc, forms) within its scope.
+namespace, subnamespace etc, forms) within its scope.
 
 *Example:*
 
-    (module mod1 []
+    (namespace mod1 []
       (subnamespace ns1 [a b]
         (from-namespace name1 [e f]
           [a b c d e f (not-in-namespace e)]
