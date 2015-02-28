@@ -2,7 +2,7 @@
 
 Modules provide a way to encapsulate programs. A *module* is a logical unit
 containing a set of procedures, variables, etc as a separate entity. Module is
-represented by its name which is a *symbol*.
+represented by its name which is a *symbol*. It also can be called a library.
 
 ## Requirements
 
@@ -26,20 +26,17 @@ ordinary Shen source which contains *single* definition `register-module`.
 ### Module's manifest
 
     (register-module
-     [ [name: Module-A]
-       [author: "Mr. R"]
+     [ [author: "Mr. R"]
        [license: "Public domain"]
        [version: "1.2"]
        [desc: "Module for performing YYY"]
        [depends: Module-B Module-C]
        [load: "module-a-src.shen"
               "module-a-src2.shen"]
-       [dump: "module-a-src.shen"
-              "module-a-src2.shen"] ] )
+       [translate: "module-a-src.shen"
+                   "module-a-src2.shen"] ] )
 
 Where `name` is required.
-
-*name*: _(symbol)_ a name of a module.
 
 *author*: _(string)_ an author of a module. Not used by module system itself.
 
@@ -50,38 +47,39 @@ Where `name` is required.
 *desc*: _(string)_ a short description of a module. Not used by module system
 itself.
 
-*depends*: _(list symbol)_ dependencies of a module.
+*depends*: _(list module-id)_ dependencies of a module.
 
-*load*: _(list string)_ a list of module sources to load. A files' path is
-relative to a directory with manifest.
+*load*: _(list string)_ a list of module source files to load. A files' path
+is relative to a directory with manifest.
 
-*dump*: _(list string)_ a list of module sources to dump. If not defined then
-equals to files defined in `load` directive.
+*translate*: _(list string)_ a list of module source files to translate when
+translatin a module to a target platform. If not defined then modulesys uses
+files defined in `load` directive.
 
-*load-fn*: _(symbol)_ a name of function to use for loading a module instead
-of list defined in `load` directive. A function should be defined in this
-manifest file. If `load-fn` is defined then `load` field is ignored.
+*load-fn*: _(symbol)_ a name of function modulesys calls when loading a module
+instead of using a list defined in `load` directive. If `load-fn` is defined
+then `load` field is ignored. A function should be defined in this manifest
+file and has a type of _(--> boolean)_.
 
 *unload-fn*: _(symbol)_ a name of function what is called before module is
-reloaded .
+reloaded. It can remove specific macros and so on.
 
-*dump-fn*: _(symbol)_ a name of function to use for dumping a module instead
-of list defined in *dump* directive. A function should be defined in this
-manifest file. If `dump-fn` is defined then `dump` field is ignored.
+*translate-fn*: _(symbol)_ a name of function that returns a list of sources
+to translate. The result of this function is used instead of list defined in
+*translate* directive. A function should be defined in this manifest file. If
+`translate-fn` is defined then `translate` field is ignored.
 
-  Functions in `load-fn` and `unload-fn` take a module's path as first
-argument and have the type: string --> boolean.
+  Functions in `load-fn` and `unload-fn` have the type: --> boolean.
 
-  Function in `dump-fn` takes _target language_, _target implementation_,
-_target directory_ as arguments and has the type: symbol --> symbol --> string
---> boolean. That function is invoked with `*home-directory*` set to directory
-where current module manifest is located, while _target directory_ is relative
-to `*home-directory*` value at the moment of calling `dump-module`.
+  Function in `translate-fn` takes _target language_, _target implementation_
+as arguments and has the type: string --> string --> (list string). That
+function is invoked with `*home-directory*` set to directory where current
+module manifest is located.
 
 ## Module filesystem
 
   A module `Module` is stored in a directory `Module`. That directory is
-searched in directories defined in `*modules-paths*` list. A module's manifest
+searched in directories defined in `modules.*paths*` list. A module's manifest
 is named `module.shen`.
 
     Mod-X/
@@ -104,43 +102,32 @@ Modules are searched in a list of paths stored in a global variable
 
 ### Loading module
 
-    (use-modules Modules)
+    (module.use Modules)
 
-  *type*: (list symbol) --> boolean
+  *type*: (list module-id) --> boolean
 
-  `use-modules` loads given modules with all their dependencies. Any module
+  `module.use` loads given modules with all their dependencies. Any module
 already loaded won't be loaded twice. Use `reload-module` to reload modules.
 
 ### Dumping system
 
-    (dump-module Module Lang Impl Dir)
+    (module.files-to-translate Module Lang Impl)
 
-  *type*: symbol --> symbol --> symbol --> string --> boolean
+  *type*: module-id --> string --> string --> (list string)
 
-  Dumps `Module` and its dependencies to implementation `Impl` of language
-`Lang` and save into `Dir` directory. Raises an error if current
-implementation does not supports either `Impl` or `Lang`.
-  Mind that directory is relative to current `*home-directory*`.
+  Returns a list of source files to translate module `Module` with all its
+dependencies to target platform defined by `Lang` and `Impl` parameters.
 
 ### Reloading module
 
 Sometimes it is required to reload a new version of module but `use-module`
 doesn't reload modules.
 
-    (reload-module Module)
+    (module.reload Module)
 
-  *type*: symbol --> boolean
+  *type*: module-id --> boolean
 
   Reloads a module `Module`.
-
-### Query modules
-
-    (list-modules registered)
-    (list-modules loaded)
-
-  *type*: symbol --> (list symbols)
-
-  Shows a list of registered or loaded modules.
 
 ### Platform-dependent modules
 
